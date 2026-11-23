@@ -83,3 +83,10 @@
 - Disable `core.autocrlf` explicitly in byte-exact patch application tests.
   Windows or a user's global Git configuration can otherwise convert output
   to CRLF even though the canonical patch correctly preserves LF bytes.
+
+- The `discobox-review` skill writes no review card, but keeps clearing a
+  card signed `by card` before round 1 and keeps `card` a reserved reviewer
+  name. Earlier versions of the skill left such cards in reviews, and one
+  left behind goes stale as soon as the tree moves, so the window opens on a
+  wrong summary and core with no warning. The reserved name is what tells
+  those cards from one a person wrote.
